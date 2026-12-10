@@ -118,7 +118,8 @@ const ChargeOfficeHandover = ({ currentUser, setCurrentPage, isReadOnlyObserver 
     setSelectedTags((prev) => prev.filter((item) => item !== tag));
   };
 
-  const loadHandoverData = async () => {
+    const loadHandoverData = async () => {
+    if (!currentUser) return;
     setLoading(true);
     try {
       const promises = [
@@ -147,8 +148,8 @@ const ChargeOfficeHandover = ({ currentUser, setCurrentPage, isReadOnlyObserver 
         const activeData = await resGod.json();
         setActiveStationsGodView(Array.isArray(activeData) ? activeData : (activeData.stations || []));
       }
-    } catch (err) {
-      console.error('Charge Office Handover load error:', err);
+    } catch {
+      // Handled quietly so transient network/proxy issues don't flood the console
     } finally {
       setLoading(false);
     }
@@ -156,7 +157,8 @@ const ChargeOfficeHandover = ({ currentUser, setCurrentPage, isReadOnlyObserver 
 
   useEffect(() => {
     loadHandoverData();
-  }, [currentUser?.fnum]);
+  }, [currentUser?.fnum, isChargeOffice, isGodMode]);
+
 
   const handleSubmitHandover = async (e) => {
     e.preventDefault();

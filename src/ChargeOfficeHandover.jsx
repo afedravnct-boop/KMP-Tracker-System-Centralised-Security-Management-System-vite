@@ -12,8 +12,11 @@ const HANDOVER_DISTINCTIONS = [
   { value: 'BOOK OFF / OUT OF DUTY', label: 'BOOK OFF / OUT OF DUTY' },
   { value: 'PROPERTY/ITEM HANDOVER', label: 'PROPERTY/ITEM HANDOVER' },
   { value: 'FILE_CASE_REPORT', label: 'FILE A CASE / REPORT / ENTRY (OPEN CRIME REGISTRY)' },
-  { value: 'FILE_EXHIBIT', label: 'HANDOVER EXHIBIT / FILE EXHIBIT (OPEN EXHIBITS)' }
+  { value: 'FILE_EXHIBIT', label: 'HANDOVER EXHIBIT / FILE EXHIBIT (OPEN EXHIBITS)' },
+  { value: 'LOG_STATISTICS', label: 'LOG OPS STATISTICS (OPEN STATISTICS)' },
+  { value: 'LOG_LOCKUP', label: 'DAILY LOCK-UP CENSUS (OPEN LOCK-UP MATRIX)' }
 ];
+
 
 const CHARGE_OFFICE_ITEM_TAGS = ['WEAPONS', 'KEYS', 'MONEY', 'ARTICLES'];
 
@@ -103,6 +106,21 @@ const ChargeOfficeHandover = ({ currentUser, setCurrentPage, isReadOnlyObserver 
       }
       return;
     }
+
+    if (val === 'LOG_STATISTICS') {
+      if (typeof setCurrentPage === 'function') {
+        setCurrentPage('statistics');
+      }
+      return;
+    }
+
+    if (val === 'LOG_LOCKUP') {
+      if (typeof setCurrentPage === 'function') {
+        setCurrentPage('lockup-matrix');
+      }
+      return;
+    }
+
 
     setFormData((prev) => ({
       ...prev,

@@ -447,7 +447,7 @@ const ChargeOfficeHandover = ({ currentUser, setCurrentPage, isReadOnlyObserver 
           >
             <RefreshCw size={14} className={loading ? 'animate-spin' : ''} /> Refresh
           </button>
-          {setCurrentPage && (
+          {setCurrentPage && !isChargeOffice && (
             <button
               type="button"
               onClick={() => setCurrentPage('home')}

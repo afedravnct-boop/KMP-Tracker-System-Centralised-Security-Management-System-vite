@@ -909,7 +909,7 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
 
                       {/* 2. Orderly Sergeant (NCO / Digital Signature) */}
                       <div className="bg-white/80 p-1.5 rounded border border-amber-300 space-y-1">
-                        <div className="text-[9px] font-extrabold text-amber-900 uppercase">
+                        <div className="text-[8px] font-extrabold text-amber-900 uppercase">
                           2. Orderly Sergeant (NCO / Digital Signature) *
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-1.5">

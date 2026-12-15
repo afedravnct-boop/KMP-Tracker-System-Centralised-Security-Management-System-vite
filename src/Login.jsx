@@ -103,7 +103,6 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
     ]);
   };
 
-
   const handleUpdateShiftPersonnel = (index, field, value) => {
     setAdditionalPersonnel((prev) =>
       prev.map((row, idx) =>
@@ -1133,57 +1132,57 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
 
                         {additionalPersonnel.length > 0 && (
                           <div className="space-y-1.5 max-h-44 overflow-y-auto pr-0.5 custom-scrollbar">
-                            {additionalPersonnel.map((person, idx) => (
-                              <div
-                                key={idx}
-                                className="grid grid-cols-12 gap-1.5 items-center bg-white/70 p-1.5 rounded border border-amber-200"
-                              >
-                                <input
-                                  type="text"
-                                  list="shift-responsibility-suggestions"
-                                  value={person.responsibility}
-                                  onChange={(e) => handleUpdateShiftPersonnel(idx, 'responsibility', e.target.value)}
-                                  placeholder="Role (e.g. CELLS GUARD)"
-                                  className="col-span-12 sm:col-span-3 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-bold"
-                                />
-                                <input
-                                  type="text"
-                                  value={person.fnum}
-                                  onChange={(e) => handleUpdateShiftPersonnel(idx, 'fnum', e.target.value)}
-                                  placeholder="F/No"
-                                  className="col-span-4 sm:col-span-2 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-semibold"
-                                />
-                                <input
-                                  type="text"
-                                  value={person.rank || ''}
-                                  onChange={(e) => handleUpdateShiftPersonnel(idx, 'rank', e.target.value)}
-                                  placeholder="Rank"
-                                  className="col-span-4 sm:col-span-1 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-semibold"
-                                />
-                                <input
-                                  type="text"
-                                  value={person.name}
-                                  onChange={(e) => handleUpdateShiftPersonnel(idx, 'name', e.target.value)}
-                                  placeholder="Personnel Name"
-                                  className="col-span-4 sm:col-span-3 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-semibold"
-                                />
-                                <input
-                                  type="tel"
-                                  value={person.phone || ''}
-                                  onChange={(e) => handleUpdateShiftPersonnel(idx, 'phone', e.target.value)}
-                                  placeholder="Phone (07...)"
-                                  className="col-span-10 sm:col-span-2 p-1.5 border border-amber-300 rounded bg-white text-[11px] font-semibold"
-                                />
-                                <button
-                                  type="button"
-                                  onClick={() => handleRemoveShiftPersonnel(idx)}
-                                  title="Remove shift entry"
-                                  className="col-span-2 sm:col-span-1 p-1.5 rounded bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 flex items-center justify-center cursor-pointer transition"
-                                >
-                                  <X size={13} />
-                                </button>
-                              </div>
-                            ))}
+                      {additionalPersonnel.map((person, idx) => (
+                        <div
+                          key={idx}
+                          className="grid grid-cols-12 gap-1.5 items-center bg-white/80 p-2 rounded border border-amber-200"
+                        >
+                          <input
+                            type="text"
+                            list="shift-responsibility-suggestions"
+                            value={person.responsibility}
+                            onChange={(e) => handleUpdateShiftPersonnel(idx, 'responsibility', e.target.value)}
+                            placeholder="Role (e.g. CELLS GUARD)"
+                            className="col-span-12 sm:col-span-3 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-bold"
+                          />
+                          <input
+                            type="text"
+                            value={person.fnum}
+                            onChange={(e) => handleUpdateShiftPersonnel(idx, 'fnum', e.target.value)}
+                            placeholder="F/No"
+                            className="col-span-4 sm:col-span-2 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-semibold"
+                          />
+                          <input
+                            type="text"
+                            value={person.rank || ''}
+                            onChange={(e) => handleUpdateShiftPersonnel(idx, 'rank', e.target.value)}
+                            placeholder="Rank"
+                            className="col-span-4 sm:col-span-2 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-semibold"
+                          />
+                          <input
+                            type="text"
+                            value={person.name}
+                            onChange={(e) => handleUpdateShiftPersonnel(idx, 'name', e.target.value)}
+                            placeholder="Personnel Name"
+                            className="col-span-4 sm:col-span-2 p-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-semibold"
+                          />
+                          <input
+                            type="tel"
+                            value={person.phone || ''}
+                            onChange={(e) => handleUpdateShiftPersonnel(idx, 'phone', e.target.value)}
+                            placeholder="Phone (07...)"
+                            className="col-span-10 sm:col-span-2 p-1.5 border border-amber-300 rounded bg-white text-[11px] font-semibold"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveShiftPersonnel(idx)}
+                            title="Remove shift entry"
+                            className="col-span-2 sm:col-span-1 p-1.5 rounded bg-red-50 hover:bg-red-100 text-red-600 border border-red-200 flex items-center justify-center cursor-pointer transition"
+                          >
+                            <X size={13} />
+                          </button>
+                        </div>
+                      ))}
                           </div>
                         )}
                       </div>

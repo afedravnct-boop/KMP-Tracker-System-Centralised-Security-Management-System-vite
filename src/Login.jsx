@@ -1020,7 +1020,7 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                           <button
                             type="button"
                             onClick={() => handleAddShiftPersonnel('')}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-[10px] font-extrabold uppercase tracking-wider transition cursor-pointer shadow-xs"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-[8px] font-extrabold uppercase tracking-wider transition cursor-pointer shadow-xs"
                           >
                             <Plus size={11} /> Add Personnel
                           </button>
@@ -1058,35 +1058,35 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                                   value={person.responsibility}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'responsibility', e.target.value)}
                                   placeholder="Role"
-                                  className="col-span-12 sm:col-span-3 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[10px] font-bold"
+                                  className="col-span-12 sm:col-span-3 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[8px] font-bold"
                                 />
                                 <input
                                   type="text"
                                   value={person.fnum}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'fnum', e.target.value)}
                                   placeholder="F/No"
-                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[10px] font-semibold"
+                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[8px] font-semibold"
                                 />
                                 <input
                                   type="text"
                                   value={person.rank || ''}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'rank', e.target.value)}
                                   placeholder="Rank"
-                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[10px] font-semibold"
+                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[8px] font-semibold"
                                 />
                                 <input
                                   type="text"
                                   value={person.name}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'name', e.target.value)}
                                   placeholder="Name"
-                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[10px] font-semibold"
+                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[8px] font-semibold"
                                 />
                                 <input
                                   type="tel"
                                   value={person.phone || ''}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'phone', e.target.value)}
                                   placeholder="Phone"
-                                  className="col-span-10 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white text-[10px] font-semibold"
+                                  className="col-span-10 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white text-[8px] font-semibold"
                                 />
                                 <button
                                   type="button"

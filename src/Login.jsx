@@ -87,6 +87,9 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
   const [sdConstableFnum, setSdConstableFnum] = useState('');
   const [sdConstableName, setSdConstableName] = useState('');
   const [sdConstablePhone, setSdConstablePhone] = useState('');
+  const [sdConstable2Fnum, setSdConstable2Fnum] = useState('');
+  const [sdConstable2Name, setSdConstable2Name] = useState('');
+  const [sdConstable2Phone, setSdConstable2Phone] = useState('');
   const [additionalPersonnel, setAdditionalPersonnel] = useState([]);
 
   const handleAddShiftPersonnel = (presetRole = '') => {

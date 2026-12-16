@@ -251,6 +251,26 @@ const canAccessChargeOfficeHandover = (user) => {
   return false;
 };
 
+const normalizeStationKey = (val) =>
+  String(val || '')
+    .replace(/<[^>]*>/g, '')
+    .trim()
+    .toUpperCase()
+    .replace(/\b(POLICE POST|POST|PP|OUTPOST|STATION|DIVISION|DIV|HQ)\b/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+const matchesStationOrSubPost = (msgStation, userStation) => {
+  if (!msgStation || !userStation) return false;
+  if (isStationEquivalent(msgStation, userStation)) return true;
+
+  const a = normalizeStationKey(msgStation);
+  const b = normalizeStationKey(userStation);
+  if (!a || !b) return false;
+  return a === b || a.includes(b) || b.includes(a);
+};
+
+
 const CHARGE_OFFICE_ALLOWED_PAGES = new Set([
   'charge_office_handover',
   'Admin_Communication',
@@ -1480,23 +1500,35 @@ const DashboardLayout = ({
   }, [currentPage, currentUser?.fnum]);
 
   const safeSidebarComms = Array.isArray(adminCommsData) ? adminCommsData : (adminCommsData?.data || adminCommsData?.items || []);
-  const relevantComms = safeSidebarComms.filter(c => {
+  const relevantComms = safeSidebarComms.filter((c) => {
     if (currentUser?.role === 'SUPER_ADMIN') return true;
-    
-    const audience = c.target_audience || c.audience || 'ALL_USERS';
+
+    const audience = String(c.target_audience || c.audience || 'ALL_USERS').trim().toUpperCase();
     const region = c.target_region || c.region;
-    
+    const msgStation = c.target_station || c.station;
+    const category = String(c.category || c.type || c.module || '').trim().toUpperCase();
+
     if (audience === 'ALL_USERS' || audience === 'ALL') return true;
     if (audience === 'ADMINS_ONLY' && ['ADMIN', 'SUPER_ADMIN'].includes(currentUser?.role)) return true;
     if (audience === 'RPC_ONLY' && ['ADMIN', 'SUPER_ADMIN', 'RPC', 'DEPUTY COMMANDER'].includes(currentUser?.role)) return true;
-    
-    // 🟢 Dual-Equivalence Region match applied for Sidebar Alerts
+
+    if (isCOUser) {
+      if (msgStation && matchesStationOrSubPost(msgStation, currentUser?.station)) return true;
+      if (['CHARGE_OFFICE', 'CO_DESK', 'STATION_PERSONNEL', 'STATION_OPS', 'ALL_STATIONS'].includes(audience)) {
+        if (!msgStation && (!region || isStationEquivalent(region, currentUser?.region))) return true;
+      }
+      if (category.includes('LOCKUP') || category.includes('COMPLIANCE')) {
+        if (!msgStation && (!region || isStationEquivalent(region, currentUser?.region))) return true;
+      }
+    }
+
+    if (audience === 'SPECIFIC_STATION' && matchesStationOrSubPost(msgStation, currentUser?.station)) return true;
     if (audience === 'SPECIFIC_REGION' && isStationEquivalent(region, currentUser?.region)) return true;
-    
     if (audience === 'SPECIFIC_USER' && c.target_fnum === currentUser?.fnum) return true;
-    
+
     return false;
   });
+
 
   const hasUnreadComms = adminCommsData?.hasUnread === true;
 

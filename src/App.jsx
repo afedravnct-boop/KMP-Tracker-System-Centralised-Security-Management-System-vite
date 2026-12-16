@@ -251,6 +251,15 @@ const canAccessChargeOfficeHandover = (user) => {
   return false;
 };
 
+const CHARGE_OFFICE_ALLOWED_PAGES = new Set([
+  'charge_office_handover',
+  'Admin_Communication',
+  'reports',
+  'lockup-matrix',
+  'statistics',
+  'exhibits',
+]);
+
 const HomeDashboard = ({ currentUser, setCurrentPage, reports = [], stats = [], onMasterExport, onViewConsolidated, adminCommsData, onAcknowledgeComm, onOpenInbox }) => {
   const isAdmin = ['ADMIN', 'SUPER_ADMIN'].includes(currentUser?.role);
   const isRPC = ['ADMIN', 'SUPER_ADMIN', 'RPC', 'Deputy Commander'].includes(currentUser?.role);
@@ -1491,8 +1500,18 @@ const DashboardLayout = ({
 
   const hasUnreadComms = adminCommsData?.hasUnread === true;
 
+  const isCOUser = isChargeOfficeAccount(currentUser);
+
+  const sameStationDesksOnline = useMemo(() => {
+    const myStation = stripHtmlTags(currentUser?.station || '').trim().toUpperCase();
+    return (Array.isArray(realOnlineUsers) ? realOnlineUsers : []).filter((u) => {
+      const uStation = stripHtmlTags(u?.station || '').trim().toUpperCase();
+      return isStationEquivalent(uStation, myStation) && isChargeOfficeAccount(u);
+    });
+  }, [realOnlineUsers, currentUser?.station]);
+
   const navItems = [
-    !isChargeOfficeAccount(currentUser) && checkClearance(currentUser, 'acc_home', true) ? { 
+    !isCOUser && checkClearance(currentUser, 'acc_home', true) ? { 
       name: 'Home Dashboard', 
       id: 'home', 
       icon: <Home size={20} />
@@ -1518,13 +1537,13 @@ const DashboardLayout = ({
     } : null, 
 
     checkClearance(currentUser, 'acc_ops', true) ? { name: 'Disruptive OPS Statistics', id: 'statistics', icon: <BarChart3 size={20} /> } : null,
-    checkClearance(currentUser, 'acc_stories', true) ? { name: 'Success Stories', id: 'success', icon: <Trophy size={20} /> } : null,
-    checkClearance(currentUser, 'acc_est', true) ? { name: 'Establishments', id: 'establishments', icon: <Building size={20} /> } : null,
+    !isCOUser && checkClearance(currentUser, 'acc_stories', true) ? { name: 'Success Stories', id: 'success', icon: <Trophy size={20} /> } : null,
+    !isCOUser && checkClearance(currentUser, 'acc_est', true) ? { name: 'Establishments', id: 'establishments', icon: <Building size={20} /> } : null,
     checkClearance(currentUser, 'acc_exhibits', true) ? { name: 'Impounded Exhibits', id: 'exhibits', icon: <Truck size={20} className="text-emerald-400" /> } : null,
-    checkClearance(currentUser, 'acc_analytics', true) ? { name: 'Analytics & Reports', id: 'analytics', icon: <PieChart size={20} /> } : null,
-    checkClearance(currentUser, 'acc_hr', true) ? { name: 'Nominal Roll', id: 'nominal-roll', icon: <Users size={20} /> } : null,
-    checkClearance(currentUser, 'acc_documents', true) ? { name: 'Documents & Reports', id: 'reports_hub', icon: <FileText size={20} /> } : null,
-    checkClearance(currentUser, 'acc_ai', false) ? { 
+    !isCOUser && checkClearance(currentUser, 'acc_analytics', true) ? { name: 'Analytics & Reports', id: 'analytics', icon: <PieChart size={20} /> } : null,
+    !isCOUser && checkClearance(currentUser, 'acc_hr', true) ? { name: 'Nominal Roll', id: 'nominal-roll', icon: <Users size={20} /> } : null,
+    !isCOUser && checkClearance(currentUser, 'acc_documents', true) ? { name: 'Documents & Reports', id: 'reports_hub', icon: <FileText size={20} /> } : null,
+    !isCOUser && checkClearance(currentUser, 'acc_ai', false) ? { 
       name: 'AI Command Console', 
       id: 'ai_console', 
       icon: <Sparkles size={20} className="text-amber-400" /> 
@@ -1534,7 +1553,8 @@ const DashboardLayout = ({
       id: 'charge_office_handover',
       icon: <Shield size={20} className="text-amber-400" />
     } : null
-  ].filter(Boolean);
+  ].filter(Boolean).filter((item) => !isCOUser || CHARGE_OFFICE_ALLOWED_PAGES.has(item.id));
+
 
   const handleExportLogs = async () => {
     try {
@@ -1639,25 +1659,59 @@ const DashboardLayout = ({
 
             {sidebarOpen && checkClearance(currentUser, 'acc_online', true) && (
               <div className="rounded-lg p-4 bg-slate-800 mx-4 mt-3">
-                <button type="button" onClick={() => setShowOnline(!showOnline)} className="w-full flex justify-between items-center text-sm font-bold text-green-400 cursor-pointer">
-                  <span className="flex items-center"><RadioReceiver size={16} className="mr-3"/> 🟢 Active Online ({realOnlineUsers?.length || 0})</span>
+                <button
+                  type="button"
+                  onClick={() => setShowOnline(!showOnline)}
+                  className="w-full flex justify-between items-center text-sm font-bold text-green-400 cursor-pointer"
+                >
+                  <span className="flex items-center">
+                    <RadioReceiver size={16} className="mr-3" />
+                    {isCOUser
+                      ? `🟢 Active Desks (${sameStationDesksOnline.length})`
+                      : `🟢 Active Online (${realOnlineUsers?.length || 0})`}
+                  </span>
                 </button>
                 {showOnline && (
                   <div className="mt-4 space-y-2 border-t border-slate-700 pt-4 max-h-40 overflow-y-auto custom-scrollbar pr-1">
-                    {realOnlineUsers.map((user) => (
-                      <div key={user.fnum} onClick={() => { setSelectedUserDetail({ ...user, isSystemUser: true, isReadOnly: true }); setNewForcePassword(''); }} className="text-xs bg-slate-800 p-2 rounded-lg hover:bg-slate-950 border border-transparent hover:border-green-500 cursor-pointer transition-all flex items-center justify-between group">
+                    {(isCOUser ? sameStationDesksOnline : realOnlineUsers).map((user) => (
+                      <div
+                        key={user.fnum}
+                        onClick={() => {
+                          if (!isCOUser) {
+                            setSelectedUserDetail({ ...user, isSystemUser: true, isReadOnly: true });
+                            setNewForcePassword('');
+                          }
+                        }}
+                        className={`text-xs bg-slate-800 p-2 rounded-lg border border-transparent flex items-center justify-between ${
+                          isCOUser ? '' : 'hover:bg-slate-950 hover:border-green-500 cursor-pointer transition-all group'
+                        }`}
+                      >
                         <div className="flex items-center space-x-3">
                           {user.profile_photo_path ? (
-                            <img src={user.profile_photo_path} alt="" className="w-7 h-7 rounded-full border border-green-400 object-cover shadow-sm group-hover:border-green-300 transition-colors" onError={(e) => { e.target.style.display='none'; }} />
+                            <img
+                              src={user.profile_photo_path}
+                              alt=""
+                              className="w-7 h-7 rounded-full border border-green-400 object-cover shadow-sm"
+                              onError={(e) => {
+                                e.target.style.display = 'none';
+                              }}
+                            />
                           ) : (
-                            <div className="w-7 h-7 bg-green-600 rounded-full flex items-center justify-center text-white font-bold shadow-sm">{user.name?.charAt(0) || 'U'}</div>
+                            <div className="w-7 h-7 bg-green-600 rounded-full flex items-center justify-center text-white font-bold shadow-sm">
+                              {user.name?.charAt(0) || 'U'}
+                            </div>
                           )}
                           <div>
-                            <span className="font-bold text-white block truncate w-32">{user.name} {user.fnum === currentUser.fnum ? '(You)' : ''}</span>
-                            <span className="text-slate-400 text-[9px] uppercase tracking-wider">{user.role || 'USER'} • {user.station}</span>
+                            <span className="font-bold text-white block truncate w-32">
+                              {user.charge_office?.desk_label ? `${user.charge_office.desk_label} • ` : ''}
+                              {user.name} {user.fnum === currentUser.fnum ? '(You)' : ''}
+                            </span>
+                            <span className="text-slate-400 text-[9px] uppercase tracking-wider">
+                              {user.charge_office?.officer_signature || user.role || 'CHARGE OFFICE'} • {user.station}
+                            </span>
                           </div>
                         </div>
-                        <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e] animate-pulse"></div>
+                        <div className="w-2 h-2 rounded-full bg-green-500 shadow-[0_0_5px_#22c55e] animate-pulse" />
                       </div>
                     ))}
                   </div>
@@ -1665,7 +1719,8 @@ const DashboardLayout = ({
               </div>
             )}
 
-            {sidebarOpen && checkClearance(currentUser, 'acc_ledgers', true) && (
+
+            {sidebarOpen && !isCOUser && checkClearance(currentUser, 'acc_ledgers', true) && (
               <div className="px-4 mt-4 space-y-3 min-w-max pb-4">
                 <div className="bg-slate-800 rounded-lg p-3 border border-yellow-600/30">
                   <div className="text-sm font-bold text-yellow-500 mb-3 flex items-center"><Shield size={16} className="mr-2"/> ⚙️ Reports & Ledgers</div>
@@ -1714,6 +1769,7 @@ const DashboardLayout = ({
               </div>
             )}
           </div>
+
 
           <div className={`p-4 border-t border-slate-700 bg-slate-950 shrink-0 flex flex-col transition-all ${sidebarOpen ? '' : 'items-center'}`}>
             <div
@@ -1980,19 +2036,7 @@ const App = () => {
   // 🟢 ROUTE GUARD FOR CHARGE OFFICE DESK ACCOUNTS
   useEffect(() => {
     if (!currentUser || !isChargeOfficeAccount(currentUser)) return;
-    if (currentPage === 'charge-office') {
-      setCurrentPage('charge_office_handover');
-      return;
-    }
-    const allowedMap = {
-      charge_office_handover: canAccessChargeOfficeHandover(currentUser),
-      Admin_Communication: checkClearance(currentUser, 'acc_comms', true),
-      reports: checkClearance(currentUser, 'acc_crime', true),
-      'lockup-matrix': checkClearance(currentUser, 'acc_lockup', true),
-      statistics: checkClearance(currentUser, 'acc_ops', true),
-      exhibits: checkClearance(currentUser, 'acc_exhibits', true),
-    };
-    if (!allowedMap[currentPage]) {
+    if (!CHARGE_OFFICE_ALLOWED_PAGES.has(currentPage)) {
       setCurrentPage('charge_office_handover');
     }
   }, [currentUser, currentPage, setCurrentPage]);
@@ -2538,9 +2582,21 @@ if (forceReload) {
 
 
   const renderPage = () => {
+    if (isChargeOfficeAccount(currentUser) && !CHARGE_OFFICE_ALLOWED_PAGES.has(currentPage)) {
+      return (
+        <ErrorBoundary>
+          <ChargeOfficeHandover
+            currentUser={currentUser}
+            setCurrentPage={handlePageChange}
+            isReadOnlyObserver={isReadOnlyObserver}
+          />
+        </ErrorBoundary>
+      );
+    }
 
     const canViewGlobal = canViewGlobalJurisdiction(currentUser);
-   
+
+
     switch (currentPage) {
       case 'home':  
         return checkClearance(currentUser, 'acc_home', true) ? (
@@ -2933,7 +2989,7 @@ if (forceReload) {
     return (
       <LoginScreen 
         onLogin={(user) => {
-          setCurrentPage('home'); 
+          setCurrentPage(isChargeOfficeAccount(user) ? 'charge_office_handover' : 'home');
           setCurrentUser(user);
           authFetch('/api/v1/system/log-session', { 
             method: 'POST', 

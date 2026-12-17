@@ -573,6 +573,47 @@ body.readonly-observer-mode main .ql-container {
 }
 
 /* ============================================================================
+   8B. COMPACT DENSITY & VIEWPORT-LOCKED WORKSPACE (EXCLUDING COMMS & LOGS)
+   ============================================================================ */
+.tracking-wider,
+.tracking-widest {
+  letter-spacing: 0.025em;
+}
+
+@media (min-width: 1024px) {
+  .kmp-workspace-shell {
+    height: calc(100vh - 0.5rem);
+    max-height: calc(100vh - 0.5rem);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .kmp-workspace-grid {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .kmp-pane {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  .kmp-pane-scroll {
+    flex: 1 1 0%;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}
+
+
+/* ============================================================================
    9. PRINT / DOSSIER EXPORT OVERRIDE
    ============================================================================ */
 @media print {

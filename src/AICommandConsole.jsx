@@ -889,17 +889,6 @@ Region: \`${currentUser?.region || 'ALL'}\` | Station: \`${currentUser?.station 
           </div>
         ))}
 
-        {isLoading && (
-          <div className="flex items-start gap-3.5">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#0f172a] border-2 border-sky-500 text-sky-400">
-              <Loader2 className="w-4 h-4 animate-spin" />
-            </div>
-            <div className="bg-[#0f172a] border-2 border-slate-700 rounded-2xl rounded-tl-none p-4 text-xs text-slate-200 font-bold flex items-center gap-2 shadow-lg">
-              <span className="inline-block w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping" />
-              {streamStatus || 'Processing Gemini intelligence metrics...'}
-            </div>
-          </div>
-        )}
         <div ref={chatEndRef} />
       </div>
 

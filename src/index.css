@@ -66,7 +66,7 @@
    ============================================================================ */
 @layer base {
   html {
-    font-size: 11px; /* Restores exact compact laptop proportions while keeping Tahoma */
+    font-size: 8.8px; /* Matches 80% browser zoom proportions while at 100% zoom */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -74,7 +74,6 @@
     overflow-x: hidden;
     width: 100%;
   }
-
 
   html,
   body,
@@ -637,3 +636,9 @@ body.readonly-observer-mode main .ql-container {
   }
 }
 
+/* Prevent long titles, badges, and buttons from clipping or overflowing cards */
+.truncate-safe {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

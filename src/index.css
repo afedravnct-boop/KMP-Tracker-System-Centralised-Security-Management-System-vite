@@ -618,7 +618,7 @@ body.readonly-observer-mode main .ql-container {
   html {
     /* Adjust this single number to scale rem-based UI across the system:
        e.g., 8.8px ≈ 80% zoom feel, 9.5px ≈ 86%, 11px ≈ standard compact */
-    font-size: 9px;
+    font-size: 11px;
   }
 
   h1, .text-2xl, .text-3xl, .text-4xl {

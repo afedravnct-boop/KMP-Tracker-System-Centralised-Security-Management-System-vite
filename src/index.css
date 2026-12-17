@@ -9,8 +9,9 @@
    ============================================================================ */
 :root {
   color-scheme: light;
-  --kmp-font-sans: 'Inter', 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
-  --kmp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --kmp-font-sans: Tahoma, Geneva, Verdana, sans-serif;
+  --kmp-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --kmp-font-receipt: 'Courier New', Courier, 'Lucida Console', monospace;
 
   --kmp-bg-app: #f1f5f9;          /* slate-100 */
   --kmp-bg-surface: #ffffff;      /* cards & panels */
@@ -65,7 +66,7 @@
    ============================================================================ */
 @layer base {
   html {
-    font-size: 14px;
+    font-size: 13px; /* Google-style dense enterprise scale for laptops */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -81,10 +82,13 @@
     background-color: var(--kmp-bg-app);
     color: var(--kmp-text-primary);
     font-family: var(--kmp-font-sans);
+    font-size: 1rem; /* 13px base body */
     line-height: 1.45;
+    letter-spacing: 0.01em; /* Keeps Tahoma crisp on modern screens */
     overflow-x: hidden;
     width: 100%;
   }
+
 
   button,
   input,
@@ -161,12 +165,18 @@
   }
 }
 
-/* Preserve Monospace & Receipt Fonts */
+/* Preserve Code / Ref Monospace Fonts */
 .font-mono,
-.font-mono *,
+.font-mono * {
+  font-family: var(--kmp-font-mono) !important;
+}
+
+/* Dedicated Official Receipt Font (Screen & Print) */
 .receipt-font,
 .receipt-font * {
-  font-family: var(--kmp-font-mono) !important;
+  font-family: var(--kmp-font-receipt) !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
 }
 
 /* ============================================================================
@@ -577,5 +587,10 @@ body.readonly-observer-mode main .ql-container {
   * {
     box-shadow: none !important;
     text-shadow: none !important;
+  }
+
+  .receipt-font,
+  .receipt-font * {
+    font-family: var(--kmp-font-receipt) !important;
   }
 }

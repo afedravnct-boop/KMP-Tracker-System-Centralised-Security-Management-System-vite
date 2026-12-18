@@ -579,7 +579,7 @@ const HomeDashboard = ({ currentUser, setCurrentPage, reports = [], stats = [], 
       </div>
     </div>
   );
-
+};
 
 const RANK_SENIORITY = {
   "IGP": 1,

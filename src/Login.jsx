@@ -1142,14 +1142,14 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                   </div>
 
                   {/* TOGGLES FOR PUBLIC GLITCH REPORTING & HELP */}
-                  <div className="pt-1 flex justify-center gap-2.5">
+                  <div className="pt-1 flex justify-center gap-1.5">
                     <button
                       type="button"
                       onClick={() => setShowHelpModal(true)}
-                      className="text-slate-600 hover:text-slate-900 transition-colors cursor-pointer bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-lg border border-slate-300 shadow-xs flex items-center gap-1.5 text-[11px] font-bold"
+                      className="text-slate-600 hover:text-slate-900 transition-colors cursor-pointer bg-slate-100 hover:bg-slate-200 px-3 py-1 rounded-lg border border-slate-300 shadow-xs flex items-center gap-1 text-[11px] font-bold"
                       title="System Access Help Guide"
                     >
-                      <HelpCircle size={14} className="text-blue-600" />
+                      <HelpCircle size={12} className="text-blue-600" />
                       <span>Help</span>
                     </button>
 
@@ -1157,16 +1157,16 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                       <button
                         type="button"
                         onClick={() => setShowGlitchModal(true)}
-                        className="text-red-700 hover:text-red-900 transition-colors cursor-pointer bg-red-50 hover:bg-red-100 px-3 py-1 rounded-lg border border-red-300 shadow-xs flex items-center gap-1.5 text-[11px] font-bold animate-in fade-in slide-in-from-bottom-2"
+                        className="text-red-700 hover:text-red-900 transition-colors cursor-pointer bg-red-50 hover:bg-red-100 px-3 py-1 rounded-lg border border-red-300 shadow-xs flex items-center gap-1.5 text-[10px] font-bold animate-in fade-in slide-in-from-bottom-2"
                         title="Report Console/Network Errors"
                       >
-                        <Bug size={14} className="animate-pulse" />
+                        <Bug size={12} className="animate-pulse" />
                         <span>Report Glitch</span>
                       </button>
                     )}
                   </div>
 
-                  <div className="text-center mt-2.5 space-y-0.5 relative z-10">
+                  <div className="text-center mt-2 space-y-0.5 relative z-10">
                     <p className="text-[11px] text-gray-400 flex items-center justify-center">
                       <Lock className="w-3 h-3 mr-1" /> Protected by System Security Protocols
                     </p>

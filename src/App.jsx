@@ -1692,7 +1692,7 @@ const DashboardLayout = ({
             ? 'hidden w-0' 
             : (sidebarOpen ? 'w-72 md:w-80' : 'w-16')
         }`}>
-          <div className={`p-5 flex items-center border-b border-slate-700 bg-slate-900 sticky top-0 z-50 transition-all ${sidebarOpen ? 'justify-between' : 'justify-center'}`}>
+          <div className={`px-3 py-2.5 flex items-center border-b border-slate-700 bg-slate-900 sticky top-0 z-50 transition-all ${sidebarOpen ? 'justify-between' : 'justify-center'}`}>
             {sidebarOpen && (
               <div className="flex items-center min-w-max">
                 <div className="rounded-full bg-cover bg-repeat-x shrink-0 mr-2 border border-slate-700/50" style={{ width: '20px', height: '20px', backgroundImage: "url('/UPF Flag Emblem.png')", animation: "spinFauxGlobe 28s linear infinite", boxShadow: "inset -3px -3px 5px rgba(0, 0, 0, 0.8), inset 1px 1px 2px rgba(255, 255, 255, 0.5), 0 0 3px rgba(255, 255, 255, 0.2)" }}></div>
@@ -1707,12 +1707,12 @@ const DashboardLayout = ({
           <div className="flex-1 overflow-y-auto py-2 custom-scrollbar overflow-x-hidden">
             {sidebarOpen && <div className="px-6 mb-2 text-xs font-bold text-orange-500 uppercase tracking-wider min-w-max">📋 Select Domain Category</div>}
             
-            <nav className="space-y-1 mb-8">
+            <nav className="space-y-0.5 mb-3">
               {navItems.map((item) => (
                 <button 
                   key={item.id} 
                   onClick={() => setCurrentPage(item.id)}
-                  className={`w-full flex items-center py-3 transition-all duration-300 text-left ${sidebarOpen ? 'px-6' : 'px-0 justify-center'} ${
+                  className={`w-full flex items-center py-1.5 transition-all duration-200 text-left ${sidebarOpen ? 'px-4' : 'px-0 justify-center'} ${
                     item.id === 'Admin_Communication' && hasUnreadComms && currentPage !== item.id
                       ? 'bg-blue-900/60 border-l-4 border-green-500 text-green-400 animate-pulse shadow-[inset_0_0_15px_rgba(34,197,94,0.15)]'
                       : currentPage === item.id 
@@ -1720,14 +1720,14 @@ const DashboardLayout = ({
                         : 'text-slate-300 hover:bg-slate-800 hover:text-white border-l-4 border-transparent'
                   }`}
                 >
-                  <div className="min-w-[24px] flex justify-center shrink-0">{item.icon}</div>
+                  <div className="min-w-[20px] flex justify-center shrink-0">{item.icon}</div>
                   {sidebarOpen && (
-                    <span className={`ml-3 font-medium text-sm flex items-center justify-between flex-1 min-w-max ${
+                    <span className={`ml-2.5 font-medium text-xs flex items-center justify-between flex-1 min-w-max ${
                       item.id === 'Admin_Communication' && hasUnreadComms ? 'text-green-300 font-extrabold tracking-wide' : ''
                     }`}>
                       {item.name}
                       {item.id === 'Admin_Communication' && hasUnreadComms && (
-                        <span className="text-[9px] bg-green-500/20 text-green-300 border border-green-400/50 px-2 py-0.5 rounded uppercase tracking-wider ml-2 shadow-[0_0_8px_rgba(34,197,94,0.4)]">
+                        <span className="text-[9px] bg-green-500/20 text-green-300 border border-green-400/50 px-1.5 py-0.5 rounded uppercase tracking-wider ml-2">
                           New Dispatch
                         </span>
                       )}
@@ -1862,26 +1862,26 @@ const DashboardLayout = ({
           </div>
 
 
-          <div className={`p-4 border-t border-slate-700 bg-slate-950 shrink-0 flex flex-col transition-all ${sidebarOpen ? '' : 'items-center'}`}>
+          <div className={`p-2.5 border-t border-slate-700 bg-slate-950 shrink-0 flex flex-col transition-all ${sidebarOpen ? '' : 'items-center'}`}>
             <div
-              className={`flex items-center rounded transition-colors ${canOpenProfile ? 'cursor-pointer hover:bg-slate-800' : 'cursor-default'} ${sidebarOpen ? 'mb-4 px-2 p-2' : 'justify-center p-2 mb-3'}`}
+              className={`flex items-center rounded transition-colors ${canOpenProfile ? 'cursor-pointer hover:bg-slate-800' : 'cursor-default'} ${sidebarOpen ? 'mb-1.5 px-2 py-1.5' : 'justify-center p-1.5 mb-1.5'}`}
               onClick={() => { if (canOpenProfile) setCurrentPage('profile'); }}
             >
-               <div className="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-sm shadow overflow-hidden shrink-0">
+               <div className="w-7 h-7 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs shadow overflow-hidden shrink-0">
                  {currentUser?.profile_photo_path ? (
                    <img src={currentUser.profile_photo_path} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.display='none'; }} />
                  ) : (currentUser?.name?.charAt(0) || 'A')}
                </div>
                {sidebarOpen && (
-                 <div className="ml-3 flex-1 overflow-hidden min-w-max">
-                   <div className="text-sm font-bold leading-tight truncate">{currentUser?.name || 'Guest'}</div>
-                   <div className="text-xs font-bold text-green-400 uppercase truncate">{currentUser?.role || 'N/A'} • {currentUser?.station || 'N/A'}</div>
+                 <div className="ml-2.5 flex-1 overflow-hidden min-w-max">
+                   <div className="text-xs font-bold text-white leading-tight truncate">{currentUser?.name || 'Guest'}</div>
+                   <div className="text-[10px] font-bold text-green-400 uppercase truncate">{currentUser?.role || 'N/A'} • {currentUser?.station || 'N/A'}</div>
                  </div>
                )}
             </div>
-            <button onClick={onLogout} className={`flex items-center w-full py-2 text-red-400 hover:bg-slate-800 rounded-lg transition-colors border border-transparent hover:border-red-900 cursor-pointer ${sidebarOpen ? 'px-4 justify-start' : 'px-0 justify-center'}`}>
-               <LogOut size={18} />
-               {sidebarOpen && <span className="ml-3 font-medium text-sm min-w-max">Secure Logout</span>}
+            <button onClick={onLogout} className={`flex items-center w-full py-1.5 text-red-400 hover:bg-slate-800 rounded-lg transition-colors border border-transparent hover:border-red-900 cursor-pointer ${sidebarOpen ? 'px-3 justify-start' : 'px-0 justify-center'}`}>
+               <LogOut size={16} />
+               {sidebarOpen && <span className="ml-2.5 font-medium text-xs min-w-max">Secure Logout</span>}
             </button>
           </div>
         </div>

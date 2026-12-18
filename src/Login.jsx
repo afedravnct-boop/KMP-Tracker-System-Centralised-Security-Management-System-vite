@@ -849,7 +849,7 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                           <select
                             value={deskNumber}
                             onChange={(e) => setDeskNumber(e.target.value)}
-                            className="w-full py-1 px-2 border border-amber-400 rounded bg-amber-100/70 text-amber-950 text-[11px] font-normal uppercase cursor-pointer"
+                            className="w-full py-1 px-1 border border-amber-400 rounded bg-amber-100/70 text-amber-950 text-[11px] font-normal uppercase cursor-pointer"
                             title="Select Charge Office Computer Terminal"
                           >
                             <option value="1">DESK 1</option>
@@ -867,7 +867,7 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                           <select
                             value={dutyCadence}
                             onChange={(e) => setDutyCadence(e.target.value)}
-                            className="w-full py-1 px-2 border border-amber-400 rounded bg-amber-100/70 text-amber-950 text-[11px] font-normal uppercase cursor-pointer"
+                            className="w-full py-1 px-1 border border-amber-400 rounded bg-amber-100/70 text-amber-950 text-[11px] font-normal uppercase cursor-pointer"
                             title="Select Shift Cadence"
                           >
                             <option value="DAILY DAY">DAILY DAY</option>
@@ -889,28 +889,28 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                             value={dutyOfficerFnum}
                             onChange={(e) => setDutyOfficerFnum(e.target.value.toUpperCase())}
                             placeholder="F/No"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={dutyOfficerRank}
                             onChange={(e) => setDutyOfficerRank(e.target.value.toUpperCase())}
                             placeholder="Rank"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={dutyOfficerName}
                             onChange={(e) => setDutyOfficerName(e.target.value.toUpperCase())}
                             placeholder="Duty Officer Name"
-                            className="sm:col-span-5 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-5 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="tel"
                             value={dutyOfficerPhone}
                             onChange={(e) => setDutyOfficerPhone(e.target.value)}
                             placeholder="Phone (07...)"
-                            className="sm:col-span-3 py-1 px-2 border border-amber-300 rounded bg-white text-[09px] font-normal"
+                            className="sm:col-span-3 py-1 px-1 border border-amber-300 rounded bg-white text-[09px] font-normal"
                           />
                         </div>
                         <input
@@ -918,12 +918,12 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                           value={dutyOfficerEmail}
                           onChange={(e) => setDutyOfficerEmail(e.target.value)}
                           placeholder="Duty Officer Email (Primary Cost-Free OTP & SMS Backup)"
-                          className="w-full py-1 px-2 border border-emerald-400 rounded bg-emerald-50/40 text-[09px] font-normal"
+                          className="w-full py-1 px-1 border border-emerald-400 rounded bg-emerald-50/40 text-[09px] font-normal"
                         />
                       </div>
 
                       {/* 2. Orderly Sergeant (NCO / Digital Signature) */}
-                      <div className="bg-white/80 p-2 rounded border border-amber-300 space-y-1">
+                      <div className="bg-white/80 p-1 rounded border border-amber-300 space-y-1">
                         <div className="text-[09px] font-bold text-amber-900 uppercase">
                           2. Orderly Sergeant (NCO / Digital Signature) *
                         </div>
@@ -933,28 +933,28 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                             value={deskOfficerFnum}
                             onChange={(e) => setDeskOfficerFnum(e.target.value.toUpperCase())}
                             placeholder="F/No"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={deskOfficerRank}
                             onChange={(e) => setDeskOfficerRank(e.target.value.toUpperCase())}
                             placeholder="Rank"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={deskOfficerName}
                             onChange={(e) => setDeskOfficerName(e.target.value.toUpperCase())}
                             placeholder="Orderly Sgt Name"
-                            className="sm:col-span-5 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-5 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="tel"
                             value={deskOfficerPhone}
                             onChange={(e) => setDeskOfficerPhone(e.target.value)}
                             placeholder="Phone (07...)"
-                            className="sm:col-span-3 py-1 px-2 border border-amber-300 rounded bg-white text-[09px] font-normal"
+                            className="sm:col-span-3 py-1 px-1 border border-amber-300 rounded bg-white text-[09px] font-normal"
                           />
                         </div>
                         <input
@@ -962,7 +962,7 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                           value={deskOfficerEmail}
                           onChange={(e) => setDeskOfficerEmail(e.target.value)}
                           placeholder="Orderly Sgt Email (Optional — Secondary Backup OTP)"
-                          className="w-full py-1 px-2 border border-amber-300 rounded bg-white text-[09px] font-normal"
+                          className="w-full py-1 px-1 border border-amber-300 rounded bg-white text-[09px] font-normal"
                         />
                       </div>
 
@@ -977,28 +977,28 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                             value={sdConstableFnum}
                             onChange={(e) => setSdConstableFnum(e.target.value.toUpperCase())}
                             placeholder="SD 1 F/No"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={sdConstableRank}
                             onChange={(e) => setSdConstableRank(e.target.value.toUpperCase())}
                             placeholder="Rank"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={sdConstableName}
                             onChange={(e) => setSdConstableName(e.target.value.toUpperCase())}
                             placeholder="SD Constable 1 Name"
-                            className="sm:col-span-5 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-5 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="tel"
                             value={sdConstablePhone}
                             onChange={(e) => setSdConstablePhone(e.target.value)}
                             placeholder="Phone (07...)"
-                            className="sm:col-span-3 py-1 px-2 border border-amber-300 rounded bg-white text-[09px] font-normal"
+                            className="sm:col-span-3 py-1 px-1 border border-amber-300 rounded bg-white text-[09px] font-normal"
                           />
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-12 gap-1.5">
@@ -1007,42 +1007,42 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                             value={sdConstable2Fnum}
                             onChange={(e) => setSdConstable2Fnum(e.target.value.toUpperCase())}
                             placeholder="SD 2 F/No"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={sdConstable2Rank}
                             onChange={(e) => setSdConstable2Rank(e.target.value.toUpperCase())}
                             placeholder="Rank"
-                            className="sm:col-span-2 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="text"
                             value={sdConstable2Name}
                             onChange={(e) => setSdConstable2Name(e.target.value.toUpperCase())}
                             placeholder="SD Constable 2 Name"
-                            className="sm:col-span-5 py-1 px-2 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
+                            className="sm:col-span-5 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[09px] font-normal"
                           />
                           <input
                             type="tel"
                             value={sdConstable2Phone}
                             onChange={(e) => setSdConstable2Phone(e.target.value)}
                             placeholder="Phone (07...)"
-                            className="sm:col-span-3 py-1 px-2 border border-amber-300 rounded bg-white text-[09px] font-normal"
+                            className="sm:col-span-3 py-1 px-1 border border-amber-300 rounded bg-white text-[09px] font-normal"
                           />
                         </div>
                       </div>
 
                       {/* 4. Additional Shift Personnel */}
-                      <div className="pt-1.5 border-t border-amber-200/80 space-y-1.5">
-                        <div className="flex flex-wrap items-center justify-between gap-1.5">
+                      <div className="pt-1 border-t border-amber-200/80 space-y-1">
+                        <div className="flex flex-wrap items-center justify-between gap-1">
                           <span className="text-[09px] font-bold text-amber-900 uppercase tracking-wider">
                             4. Additional Shift Personnel ({additionalPersonnel.length})
                           </span>
                           <button
                             type="button"
                             onClick={() => handleAddShiftPersonnel('')}
-                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-[9px] font-bold uppercase tracking-wider transition cursor-pointer shadow-xs"
+                            className="inline-flex items-center gap-1 px-1 py-0.5 rounded bg-amber-600 hover:bg-amber-700 text-white text-[9px] font-bold uppercase tracking-wider transition cursor-pointer shadow-xs"
                           >
                             <Plus size={08} /> Add Personnel
                           </button>
@@ -1054,7 +1054,7 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                               key={roleLabel}
                               type="button"
                               onClick={() => handleAddShiftPersonnel(roleLabel)}
-                              className="px-2 py-0.5 rounded bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold uppercase cursor-pointer transition"
+                              className="px-1 py-0.5 rounded bg-white hover:bg-amber-100 text-amber-900 border border-amber-300 text-[9px] font-bold uppercase cursor-pointer transition"
                             >
                               + {roleLabel}
                             </button>
@@ -1080,35 +1080,35 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                                   value={person.responsibility}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'responsibility', e.target.value)}
                                   placeholder="Role"
-                                  className="col-span-12 sm:col-span-3 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
+                                  className="col-span-12 sm:col-span-3 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
                                 />
                                 <input
                                   type="text"
                                   value={person.fnum}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'fnum', e.target.value)}
                                   placeholder="F/No"
-                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
+                                  className="col-span-4 sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
                                 />
                                 <input
                                   type="text"
                                   value={person.rank || ''}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'rank', e.target.value)}
                                   placeholder="Rank"
-                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
+                                  className="col-span-4 sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
                                 />
                                 <input
                                   type="text"
                                   value={person.name}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'name', e.target.value)}
                                   placeholder="Name"
-                                  className="col-span-4 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
+                                  className="col-span-4 sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white uppercase text-[11px] font-normal"
                                 />
                                 <input
                                   type="tel"
                                   value={person.phone || ''}
                                   onChange={(e) => handleUpdateShiftPersonnel(idx, 'phone', e.target.value)}
                                   placeholder="Phone"
-                                  className="col-span-10 sm:col-span-2 py-1 px-1.5 border border-amber-300 rounded bg-white text-[11px] font-normal"
+                                  className="col-span-10 sm:col-span-2 py-1 px-1 border border-amber-300 rounded bg-white text-[11px] font-normal"
                                 />
                                 <button
                                   type="button"
@@ -1126,11 +1126,11 @@ const LoginScreen = ({ onLogin, onForgot, onSignup, pendingUsers = [], activeUse
                     </div>
                   )}
 
-                  <button type="submit" className="w-full font-bold py-2 rounded-lg transition-colors cursor-pointer text-xs uppercase tracking-wider bg-blue-700 hover:bg-blue-800 text-white">
+                  <button type="submit" className="w-full font-bold py-1 rounded-lg transition-colors cursor-pointer text-xs uppercase tracking-wider bg-blue-700 hover:bg-blue-800 text-white">
                     {mode === 'login' ? (isChargeOfficeInput ? 'Authorize Charge Office Desk' : 'Authorize Access') : 'Request Password Reset'}
                   </button>
 
-                  <div className="text-center mt-2 flex justify-between px-2">
+                  <div className="text-center mt-1 flex justify-between px-1">
                     <button type="button" onClick={() => { setMode(mode === 'login' ? 'forgot' : 'login'); setAttempts(0); setShowPassword(false); }} className="text-xs text-slate-600 hover:text-blue-600 hover:underline font-medium cursor-pointer">
                       {mode === 'login' ? 'Forgot Security Key?' : 'Back to Login'}
                     </button>
